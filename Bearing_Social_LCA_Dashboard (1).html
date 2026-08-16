@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bearing Social LCA — CradleToContract</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:    #1a1a1a;
+    --ink2:   #3a3a3a;
+    --ink3:   #6b6b6b;
+    --paper:  #f9f8f5;
+    --card:   #ffffff;
+    --rule:   #e0ddd6;
+    --rule2:  #ede9e2;
+
+    --child:    #b22222;
+    --accident: #cc4400;
+    --wage:     #8b6000;
+    --women:    #1a4f7a;
+    --local:    #1f6b35;
+  }
+
+  html { font-size: 16px; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Calibri, 'Calibri', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 56px 48px 48px;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin-bottom: 18px;
+  }
+  .hero-title {
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff;
+    max-width: 720px;
+    margin-bottom: 20px;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: #d4845a;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,.55);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 24px;
+  }
+  .hero-meta-item {
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.35);
+  }
+  .hero-meta-item span {
+    display: block;
+    font-size: 13px;
+    color: rgba(255,255,255,.65);
+    margin-top: 3px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 40px; }
+  .section { padding: 52px 0; border-bottom: 1px solid var(--rule); }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 26px;
+  }
+
+  /* INDICATORS GRID */
+  .indicators-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
+  .indicator-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 24px 24px 20px;
+    border-left: 4px solid var(--accent);
+  }
+
+  .ic-number {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .ic-unit {
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 12px;
+  }
+  .ic-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .risk-bar-track {
+    height: 3px;
+    background: var(--rule2);
+    margin-bottom: 12px;
+  }
+  .risk-bar-fill {
+    height: 100%;
+    background: var(--accent);
+  }
+  .ic-desc {
+    font-size: 13px;
+    color: var(--ink3);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .ic-insight {
+    font-size: 12.5px;
+    color: var(--ink2);
+    line-height: 1.6;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule2);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  .ic-source {
+    font-size: 10px;
+    color: var(--ink3);
+    letter-spacing: .04em;
+  }
+
+  /* RADAR */
+  .radar-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  @media (max-width: 680px) { .radar-section { grid-template-columns: 1fr; } }
+  .radar-wrap { display: flex; justify-content: center; }
+
+  .radar-legend-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .radar-legend-body {
+    font-size: 13.5px;
+    color: var(--ink3);
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+  .legend-items { display: flex; flex-direction: column; gap: 9px; }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink2);
+  }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .legend-val {
+    font-size: 12px;
+    color: var(--ink3);
+    margin-left: auto;
+    font-weight: 600;
+  }
+
+  /* TABLE */
+  .proc-table { width: 100%; border-collapse: collapse; }
+  .proc-table th {
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    text-align: left;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .proc-table td {
+    padding: 14px 12px 14px 0;
+    border-bottom: 1px solid var(--rule2);
+    font-size: 13px;
+    color: var(--ink2);
+    vertical-align: top;
+  }
+  .proc-table td:first-child { font-weight: 700; color: var(--ink); width: 160px; }
+  .proc-action {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    margin-bottom: 5px;
+  }
+
+  /* LCSA BANNER */
+  .lcsa-banner {
+    background: var(--ink);
+    color: #fff;
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    border-left: 4px solid #d4845a;
+  }
+  @media (max-width: 680px) { .lcsa-banner { grid-template-columns: 1fr; } }
+  .li-label {
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.38);
+    margin-bottom: 8px;
+  }
+  .li-val {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .li-desc { font-size: 12.5px; color: rgba(255,255,255,.5); line-height: 1.6; }
+
+  /* FOOTER */
+  .footer {
+    padding: 24px 40px;
+    background: #111;
+    color: rgba(255,255,255,.35);
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    letter-spacing: .03em;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">CradleToContract · Repo 3 · Social LCA · Bearing 6208 · System boundary A1–D</div>
+  <h1 class="hero-title">Before this bearing reaches your plant —<br><em>someone paid a human price for it.</em></h1>
+  <p class="hero-sub">A screening-level Social Life Cycle Assessment for a deep groove ball bearing (6208 type) in an electric motor. 10-year reference service life. 5 social indicators. Data from ILO, NCRB, WageIndicator, and Ministry of Labour India.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">Functional unit<span>1 bearing · 10 yr RSL</span></div>
+    <div class="hero-meta-item">System boundary<span>A1 — D</span></div>
+    <div class="hero-meta-item">Methodology<span>UNEP SETAC S-LCA Guidelines</span></div>
+    <div class="hero-meta-item">Tool<span>OpenLCA 2.5</span></div>
+    <div class="hero-meta-item">Author<span>Sai Pavan · PPL · CPSM®</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <div class="section-label">Social impact indicators — 5 categories assessed</div>
+    <div class="indicators-grid">
+
+      <div class="indicator-card" style="--accent: var(--child)">
+        <div class="ic-number">13</div>
+        <div class="ic-unit">% of industrial sector workforce globally</div>
+        <div class="ic-name">Child Labour Risk</div>
+        <div class="risk-bar-track"><div class="risk-bar-fill" style="width:13%"></div></div>
+        <div class="ic-desc">13% of all child labour globally occurs in the industrial sector — mining, manufacturing, and construction. Iron ore and chromium extraction in A1 carry the highest exposure in this bearing's supply chain.</div>
+        <div class="ic-insight">"A child should never be the upstream cost of a purchase order."</div>
+        <div class="ic-source">Source: ILO Child Labour Global Estimates 2024</div>
+      </div>
+
+      <div class="indicator-card" style="--accent: var(--accident)">
+        <div class="ic-number">11.4</div>
+        <div class="ic-unit">deaths per 100,000 workers · India manufacturing</div>
+        <div class="ic-name">Health &amp; Safety</div>
+        <div class="risk-bar-track"><div class="risk-bar-fill" style="width:57%"></div></div>
+        <div class="ic-desc">India's manufacturing sector records 11.4 fatal accidents per 100,000 workers annually. In 2024 alone, 660 factory workers died. The A3 manufacturing stage — forging, heat treatment, grinding — carries the highest occupational risk.</div>
+        <div class="ic-insight">"Every bearing that enters your plant left behind a worker in a high-risk environment."</div>
+        <div class="ic-source">Source: India Workplace Safety Report 2024 · NCRB</div>
+      </div>
+
+      <div class="indicator-card" style="--accent: var(--wage)">
+        <div class="ic-number">73</div>
+        <div class="ic-unit">% of workers below living wage</div>
+        <div class="ic-name">Fair Wages</div>
+        <div class="risk-bar-track"><div class="risk-bar-fill" style="width:73%"></div></div>
+        <div class="ic-desc">73% of workers in India's manufacturing supply chain earn below the WageIndicator living wage benchmark. They produce components worth thousands of rupees but cannot afford a dignified standard of living.</div>
+        <div class="ic-insight">"The most actionable indicator in supplier audits — ask for wage data, not just quality certificates."</div>
+        <div class="ic-source">Source: WageIndicator Living Wage India 2024</div>
+      </div>
+
+      <div class="indicator-card" style="--accent: var(--women)">
+        <div class="ic-number">18</div>
+        <div class="ic-unit">% female employment · India manufacturing</div>
+        <div class="ic-name">Women Participation</div>
+        <div class="risk-bar-track"><div class="risk-bar-fill" style="width:18%"></div></div>
+        <div class="ic-desc">Only 18 women for every 100 workers in Indian manufacturing. Bearing production is an overwhelmingly male workforce. Gender exclusion is structural — embedded in hiring, shift patterns, and facility design across the supply chain.</div>
+        <div class="ic-insight">"Add gender diversity to your supplier scorecard — not as CSR, but as a supply chain resilience metric."</div>
+        <div class="ic-source">Source: ILO ILOSTAT India Country Profile 2024</div>
+      </div>
+
+      <div class="indicator-card" style="--accent: var(--local)">
+        <div class="ic-number">67</div>
+        <div class="ic-unit">% local workforce · India manufacturing</div>
+        <div class="ic-name">Local Community Employment</div>
+        <div class="risk-bar-track"><div class="risk-bar-fill" style="width:67%"></div></div>
+        <div class="ic-desc">67% of workers in bearing manufacturing are locally employed — the one positive social indicator in this assessment. Local sourcing from Indian manufacturers directly supports community livelihoods.</div>
+        <div class="ic-insight">"Prefer local sourcing not just for cost — for community impact. This number shows it works."</div>
+        <div class="ic-source">Source: ILO India Employment Report 2024</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RADAR -->
+  <div class="section">
+    <div class="section-label">Social profile — radar view</div>
+    <div class="radar-section">
+      <div class="radar-wrap">
+        <svg viewBox="0 0 320 320" width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#e0ddd6" stroke-width="0.8" fill="none">
+            <polygon points="160,40 260,110 220,220 100,220 60,110" opacity="0.5"/>
+            <polygon points="160,80 230,125 200,200 120,200 90,125" opacity="0.5"/>
+            <polygon points="160,115 205,142 185,183 135,183 115,142" opacity="0.6"/>
+          </g>
+          <g stroke="#ccc" stroke-width="0.7">
+            <line x1="160" y1="160" x2="160" y2="40"/>
+            <line x1="160" y1="160" x2="260" y2="110"/>
+            <line x1="160" y1="160" x2="220" y2="220"/>
+            <line x1="160" y1="160" x2="100" y2="220"/>
+            <line x1="160" y1="160" x2="60" y2="110"/>
+          </g>
+          <polygon points="160,100 228,120 200,196 122,196 83,124"
+            fill="rgba(178,34,34,0.1)" stroke="#b22222" stroke-width="1.8"/>
+          <circle cx="160" cy="100" r="4.5" fill="#b22222"/>
+          <circle cx="228" cy="120" r="4.5" fill="#cc4400"/>
+          <circle cx="200" cy="196" r="4.5" fill="#8b6000"/>
+          <circle cx="122" cy="196" r="4.5" fill="#1a4f7a"/>
+          <circle cx="83"  cy="124" r="4.5" fill="#1f6b35"/>
+          <text x="160" y="30"  text-anchor="middle" font-family="Calibri" font-size="9.5" fill="#6b6b6b">CHILD LABOUR</text>
+          <text x="268" y="110" text-anchor="start"  font-family="Calibri" font-size="9.5" fill="#6b6b6b">ACCIDENT</text>
+          <text x="220" y="236" text-anchor="middle" font-family="Calibri" font-size="9.5" fill="#6b6b6b">WAGES</text>
+          <text x="100" y="236" text-anchor="middle" font-family="Calibri" font-size="9.5" fill="#6b6b6b">WOMEN</text>
+          <text x="10"  cy="124" text-anchor="start"  font-family="Calibri" font-size="9.5" fill="#6b6b6b">LOCAL</text>
+        </svg>
+      </div>
+      <div>
+        <div class="radar-legend-title">Four red flags.<br>One bright spot.</div>
+        <div class="radar-legend-body">The social profile of this bearing's supply chain is dominated by labour rights deficits — wage poverty, safety risk, gender exclusion, and child labour exposure. Local employment is the single positive signal.</div>
+        <div class="legend-items">
+          <div class="legend-item"><div class="legend-dot" style="background:#b22222"></div>Child labour risk<div class="legend-val">13%</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#cc4400"></div>Fatal accident rate<div class="legend-val">11.4 / 100k</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#8b6000"></div>Living wage gap<div class="legend-val">73%</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#1a4f7a"></div>Women participation<div class="legend-val">18%</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#1f6b35"></div>Local employment<div class="legend-val">67%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCUREMENT TABLE -->
+  <div class="section">
+    <div class="section-label">Procurement action — what to do with this data</div>
+    <table class="proc-table">
+      <thead>
+        <tr>
+          <th>Indicator</th>
+          <th>Finding</th>
+          <th>Procurement action</th>
+          <th>Where in process</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Child labour</td>
+          <td>13% industrial sector risk — highest at A1 mining stage</td>
+          <td><span class="proc-action">Add to RFQ</span><br>Require supplier declaration on child labour policy and third-party audit certificate for raw material sourcing</td>
+          <td>Supplier qualification</td>
+        </tr>
+        <tr>
+          <td>Health &amp; safety</td>
+          <td>11.4 deaths per 100,000 — manufacturing stage highest risk</td>
+          <td><span class="proc-action">Supplier scorecard</span><br>Add LTIFR as a mandatory supplier KPI. Weight at 15% in technical evaluation</td>
+          <td>Technical evaluation</td>
+        </tr>
+        <tr>
+          <td>Fair wages</td>
+          <td>73% below living wage — most critical indicator</td>
+          <td><span class="proc-action">Audit criterion</span><br>Request wage data during supplier audits. Prefer suppliers with living wage commitments</td>
+          <td>Supplier audit</td>
+        </tr>
+        <tr>
+          <td>Women participation</td>
+          <td>Only 18% female workforce</td>
+          <td><span class="proc-action">Diversity criteria</span><br>Add gender diversity % as a supplier development target. Recognise improvement in annual supplier reviews</td>
+          <td>Supplier development</td>
+        </tr>
+        <tr>
+          <td>Local employment</td>
+          <td>67% local workforce — positive signal</td>
+          <td><span class="proc-action">Prefer local</span><br>Use local employment % as a tiebreaker between equal suppliers. Supports Make in India</td>
+          <td>Sourcing strategy</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LCSA -->
+  <div class="section">
+    <div class="section-label">CradleToContract — full sustainability profile of one bearing</div>
+    <div class="lcsa-banner">
+      <div>
+        <div class="li-label">Repo 1 — Commercial</div>
+        <div class="li-val">Should-Cost + TCO</div>
+        <div class="li-desc">What should this bearing cost to buy and own over 10 years?</div>
+      </div>
+      <div>
+        <div class="li-label">Repo 2 — Environmental</div>
+        <div class="li-val">23.8 kg CO₂ eq</div>
+        <div class="li-desc">Full A1–D environmental EPD. 50× its own weight in carbon over its lifecycle.</div>
+      </div>
+      <div>
+        <div class="li-label">Repo 3 — Social</div>
+        <div class="li-val">4 red flags</div>
+        <div class="li-desc">Child labour, safety risk, wage poverty, gender exclusion — all visible before the PO is raised.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div>© 2025 Sai Pavan · Deputy Manager Procurement · Paradeep Phosphates Limited · CPSM® · CradleToContract</div>
+  <div>Data: ILO · WageIndicator · NCRB · Ministry of Labour India · UNEP SETAC S-LCA Guidelines</div>
+</div>
+
+</body>
+</html>
